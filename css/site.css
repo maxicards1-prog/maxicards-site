@@ -352,3 +352,6 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .trace path{stroke-dashoffset:0!important}
   .progres{display:none}
 }
+
+/* accueil : phrase sous chaque famille d'outils (02/12/2026) */
+.intro.famille{font-size:15.5px;max-width:720px;margin:-8px 0 20px}
