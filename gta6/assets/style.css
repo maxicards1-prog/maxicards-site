@@ -383,3 +383,96 @@ tbody tr:hover td { background: var(--surface-2); }
 .populaires .carte-outil { border-color: var(--accent); }
 .aucun { font-weight: 600; }
 [hidden] { display: none !important; }
+
+/* ================= Design 02/12/2026 : « Vice City », coucher de soleil de Floride années 80 =================
+   Palette : nuit #120726 / violet #3a0f5c / rose néon #ff4f8b / orange #ff7a3d / jaune #ffc24a / cyan #22d3ee.
+   Tout en CSS et SVG (aucune image de décor, aucune police externe). Contrastes texte/fond >= 4,5:1. */
+:root {
+  --halo-rose: 0 0 18px rgba(255, 79, 139, .35);
+  --glow: 0 0 0 1px rgba(255, 79, 139, .35), 0 10px 34px rgba(255, 79, 139, .22);
+  --verre: rgba(255, 255, 255, .78);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0c0620;
+    --surface: #170d33;
+    --surface-2: #231446;
+    --bord: #3a2766;
+    --texte-doux: #b9b0dc;
+    --accent: #ff6fa6;
+    --accent-doux: #3b1642;
+    --halo-rose: 0 0 22px rgba(255, 79, 139, .55);
+    --verre: rgba(23, 13, 51, .8);
+  }
+}
+/* Fond de page : lueur de coucher de soleil en haut, bleu nuit en bas */
+body {
+  background:
+    radial-gradient(900px 420px at 8% -60px, rgba(255, 122, 61, .16), transparent 70%),
+    radial-gradient(800px 420px at 95% -40px, rgba(224, 48, 122, .14), transparent 70%),
+    radial-gradient(700px 500px at 50% 100%, rgba(34, 211, 238, .08), transparent 70%),
+    var(--fond);
+  background-repeat: no-repeat;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(900px 480px at 8% -60px, rgba(255, 122, 61, .2), transparent 70%),
+      radial-gradient(800px 480px at 95% -40px, rgba(224, 48, 122, .24), transparent 70%),
+      radial-gradient(800px 520px at 50% 100%, rgba(34, 211, 238, .1), transparent 70%),
+      var(--fond);
+    background-repeat: no-repeat;
+  }
+}
+/* Titres : halo néon discret, filet dégradé sous le H1 */
+h1 { text-shadow: var(--halo-rose); }
+h1::after { content: ""; display: block; width: 84px; height: 4px; border-radius: 4px; margin-top: 10px; background: var(--degrade); box-shadow: 0 0 14px rgba(255, 122, 61, .55); }
+.hero h1::after { display: none; }
+.hero h1 { text-shadow: 0 0 26px rgba(255, 79, 139, .55), 0 2px 0 rgba(18, 7, 38, .5); }
+h2 { text-shadow: none; }
+h2::before { box-shadow: 0 0 12px rgba(224, 48, 122, .6); }
+/* En-tête : filet néon lumineux, nom du site en deux lignes */
+.entete { background: linear-gradient(180deg, rgba(18, 7, 38, .97), rgba(40, 10, 66, .95)); backdrop-filter: blur(8px); }
+.entete::after { height: 3px; box-shadow: 0 0 16px rgba(255, 79, 139, .8); }
+.marque-texte small { color: #ffb3d1; letter-spacing: .2em; }
+.marque-texte strong { font-size: 1.1rem; text-shadow: 0 0 14px rgba(255, 79, 139, .6); }
+/* Bandeau : ciel de coucher de soleil, motif de grille discret, lueur */
+.hero { background: linear-gradient(180deg, #12052a 0%, #2b0a4f 48%, #5c1466 78%, #8f1d5a 100%); }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 260px at 78% 62%, rgba(255, 122, 61, .28), transparent 70%), radial-gradient(520px 240px at 12% 30%, rgba(34, 211, 238, .12), transparent 70%); pointer-events: none; }
+.hero-chiffres li { background: rgba(18, 7, 38, .55); border-color: rgba(255, 150, 200, .3); backdrop-filter: blur(4px); box-shadow: 0 0 24px rgba(255, 79, 139, .12) inset; }
+.hero-chiffres strong { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-chiffres span { color: #eadfff; }
+.h-halo { animation: respire 6s ease-in-out infinite; transform-origin: 760px 300px; }
+@keyframes respire { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+/* Boutons : néon qui pulse doucement */
+.bouton-plein { box-shadow: 0 8px 28px rgba(255, 79, 139, .45), 0 0 0 1px rgba(255, 255, 255, .25) inset; }
+.bouton-plein:hover { box-shadow: 0 14px 38px rgba(255, 79, 139, .6), 0 0 0 1px rgba(255, 255, 255, .4) inset; }
+button.principal { background: var(--degrade); border-color: transparent; color: #1a0526; box-shadow: 0 6px 20px rgba(255, 79, 139, .35); }
+button.principal:hover { background: var(--degrade); border-color: transparent; box-shadow: 0 10px 28px rgba(255, 79, 139, .55); transform: translateY(-1px); }
+/* Cartes : coin dégradé, survol lumineux */
+.carte-outil, .outil, .sommaire, .carte-video, details.faq { border-radius: 18px; }
+.carte-outil { border-color: var(--bord); background: linear-gradient(160deg, var(--surface) 55%, var(--accent-doux) 160%); }
+.carte-outil::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--degrade); opacity: .0; transition: opacity .25s; }
+.carte-outil:hover::after { opacity: 1; }
+.carte-outil:hover { box-shadow: var(--glow); }
+.outil { box-shadow: var(--ombre), 0 0 0 1px rgba(255, 79, 139, .08); border-top: 3px solid transparent; border-image: var(--degrade) 1; border-image-slice: 1; border-radius: 0; }
+.photo img { border-radius: 18px; box-shadow: 0 12px 36px rgba(58, 15, 92, .28), 0 0 0 1px rgba(255, 122, 61, .18); }
+.carte-video:hover { box-shadow: var(--glow); border-color: var(--rose); }
+.themes a { transition: border-color .2s, background-color .2s, transform .2s var(--vite); }
+.themes a:hover { background: var(--accent-doux); transform: translateY(-1px); }
+.tuile.forte { background: linear-gradient(135deg, var(--accent-doux), var(--surface-2)); box-shadow: inset 0 0 0 1px rgba(255, 79, 139, .35); }
+th { background: linear-gradient(90deg, var(--surface-2), var(--accent-doux)); }
+/* Pied de page : filet néon et silhouette de palmiers en dégradé */
+.pied { background: linear-gradient(180deg, #1a0838 0%, #0c0420 100%); padding-top: 30px; }
+.pied::before { height: 4px; box-shadow: 0 0 18px rgba(255, 79, 139, .8); }
+.pied p { color: #d2c7ee; }
+/* Sélecteur de langue et menu : pastille néon */
+.langues a { color: #d9ccf5; }
+.langues a:hover { color: #ffb3d1; }
+.langues a[aria-current] { color: #1a0526; background: var(--degrade); }
+.menu nav { border-radius: 16px; box-shadow: var(--glow); background: var(--surface); }
+/* Barre de sélection et focus aux couleurs du thème */
+::selection { background: #ff4f8b; color: #fff; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline-color: var(--cyan); }
+@media (prefers-reduced-motion: reduce) { .h-halo { animation: none; } }
+h1 .degrade, .hero h1 .degrade { text-shadow: none; filter: drop-shadow(0 0 14px rgba(255, 79, 139, .55)); }
