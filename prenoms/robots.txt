@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://maxicards.net/prenoms/sitemap.xml
