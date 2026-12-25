@@ -1,0 +1,162 @@
+/* Socle commun des magazines : structure et accessibilité. Couleurs, titres et une : style.css de chaque magazine. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,ul{margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.evite{position:absolute;left:-999px}
+.evite:focus{left:8px;top:8px;z-index:9;background:#fff;color:#000;padding:10px}
+.tableau{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left}
+td,th{text-align:left;font-variant-numeric:tabular-nums}
+/* encart KELZA : photo du sport, vrai écran de l'appli, « 100 % gratuite » en grand, badges officiels jamais retouchés */
+.pub-lien{position:relative;height:452px;max-width:480px;overflow:hidden;border-radius:14px;color:#fff;background:var(--pub);font-family:Arial,Helvetica,sans-serif}
+.pub-photo{position:absolute;inset:0 auto auto 0;width:68%;height:225px;object-fit:cover;-webkit-mask:linear-gradient(#000 70%,#0000 97%),linear-gradient(90deg,#000 74%,#0000 98%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 70%,#0000 97%),linear-gradient(90deg,#000 74%,#0000 98%);mask-composite:intersect;clip-path:inset(0 2px 2px 0)}
+.pub-ecran{position:absolute;right:12px;top:30px;width:44%;max-width:184px;height:auto;border:5px solid #0a0a0c;border-radius:24px;box-shadow:0 14px 34px #0009;transform:rotate(4deg);pointer-events:none}
+.pub-texte{position:absolute;inset:14px auto 74px 16px;width:calc(54% - 32px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;font-size:15px;line-height:1.32}
+.pub-logo{display:inline-flex;align-items:center;gap:1px;margin-bottom:auto;background:#0a0a0c;color:#fff;font-weight:700;font-size:17px;line-height:1;padding:7px 10px;border-radius:7px}
+.pub-tout{color:inherit;text-decoration:none}
+.pub-tout::after{content:'';position:absolute;inset:-14px -400px -74px -16px}
+.pub-tout b{display:block}
+.pub-texte b{margin-right:-8px;font-size:23px;line-height:1.12;text-wrap:balance}
+.pub-gratuit{background:#fff;color:#0a0a0c;font-weight:700;font-size:17px;line-height:1;padding:8px 10px;border-radius:7px;white-space:nowrap}
+.pub-stores{position:absolute;inset:auto 0 0;display:flex;gap:10px;align-items:center;height:62px;padding:0 16px;background:#0a0a0c}
+.pub-stores a,.pub-stores img{display:block;height:40px;width:auto}
+.corps .appli{margin:34px 0;padding:22px 18px;border-radius:14px;background:#0a0a0c;color:#fff}
+.corps .appli h2{margin:0 0 8px;color:#fff}
+.corps .appli p a{color:#fff}
+.appli-ecrans{display:flex;gap:10px;margin:18px 0}
+.appli-ecrans img{flex:1 1 0;min-width:0;max-width:210px;aspect-ratio:1/2;object-fit:cover;object-position:50% 0;border:1px solid #3a3a40;border-radius:14px}
+.appli-stores{display:flex;flex-wrap:wrap;gap:10px}
+.appli-stores img{height:40px;width:auto}
+.dessin svg{display:block;width:100%;height:auto}
+.dessin figcaption{font-size:14px;line-height:1.4;margin-top:8px}
+.corps .dessin{margin:24px 0}
+.guides-liste{display:grid;gap:18px}
+.guides-liste a{display:grid;grid-template-columns:118px 1fr;gap:14px;text-decoration:none}
+.guides-liste img{width:100%;height:104px;object-fit:cover;object-position:50% 30%}
+.guides-texte{display:block;font-size:15px;line-height:1.4;margin-top:4px}
+.pied nav{display:flex;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.film ol{list-style:none;display:flex;gap:6px;padding:0;margin:10px 0 0}
+.film li{flex:1;text-align:center}
+.film .barres{display:flex;gap:2px;height:120px;align-items:flex-end}
+.film i{flex:1;min-height:2px}
+.film .h0{height:0%}.film .h1{height:5%}.film .h2{height:10%}.film .h3{height:15%}.film .h4{height:20%}.film .h5{height:25%}.film .h6{height:30%}.film .h7{height:35%}.film .h8{height:40%}.film .h9{height:45%}.film .h10{height:50%}.film .h11{height:55%}.film .h12{height:60%}.film .h13{height:65%}.film .h14{height:70%}.film .h15{height:75%}.film .h16{height:80%}.film .h17{height:85%}.film .h18{height:90%}.film .h19{height:95%}.film .h20{height:100%}
+.insecable{white-space:nowrap}
+/* Sujet décalé dans la photo : le recadrage suit la personne, pas le centre. */
+img.cadre-droite{object-position:85% 20%!important}
+img.cadre-gauche{object-position:15% 20%!important}
+/* Dernière Longueur : le bassin en bleu clair, encre marine, flotteurs rouges et blancs entre les blocs. */
+@font-face{font-family:Bricolage;src:url(/polices/bricolage-grotesque-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Public;src:url(/polices/public-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Public;src:url(/polices/public-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--pub:#0f62b0;--eau:#8fe3ec;--fond:#2cb9cf;--encre:#052b45;--rouge:#d3122e;--gris:#4c6272;--marge:18px;--flotteurs:repeating-linear-gradient(90deg,var(--rouge) 0 34px,#fff 34px 68px)}
+body{font:400 17px/1.6 Public,Arial,sans-serif;color:var(--encre);background:#fff}
+h1,h2,h3{font-family:Bricolage,Arial,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.haut{padding:18px var(--marge) 0}
+.logo{display:block;font:800 45px/.88 Bricolage,Arial,sans-serif;letter-spacing:-.045em;text-decoration:none}
+.logo span{display:block}
+.logo span+span{padding-left:.95em}
+.haut nav{display:flex;gap:7px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;margin:10px calc(var(--marge)*-1) 0;padding:0 var(--marge)}
+.haut nav a{flex:none;font-weight:700;font-size:14px;text-decoration:none;padding:12px 0}
+.rubrique{display:block;font-weight:700;font-size:15px;line-height:1.3}
+.bassin{display:block;background:var(--eau);text-decoration:none}
+.annonce{display:block;padding:22px var(--marge) 24px}
+.annonce h1{font-size:43px;margin-top:7px}
+.lignes{display:block}
+.ligne{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 12px;padding:17px var(--marge) 13px;border-top:9px solid;border-image:var(--flotteurs) 9}
+.course{font-weight:700;line-height:1.25}
+.ligne small{display:block;font-weight:400;font-size:15px}
+.ligne b{font:800 49px/.9 Bricolage,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;grid-row:span 2}
+.nageurs{display:grid;gap:34px;padding:34px var(--marge)}
+.nageur{text-decoration:none}
+.nageur img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;margin-bottom:12px}
+.nageur h2{font-size:29px;margin-top:4px}
+.rdv{display:block;background:var(--encre);color:#fff;text-decoration:none;padding:28px var(--marge) 32px}
+.quand{color:var(--eau);font-weight:700}
+.rdv h2{font-size:35px;margin-top:6px}
+.savoir{background:#e4f7f9;padding:32px var(--marge) 26px}
+.savoir h2{font-size:33px}
+.savoir-liste{display:grid;margin:16px 0 8px}
+.savoir-liste a{display:block;text-decoration:none;border-top:3px solid var(--fond);padding:14px 0 18px}
+.savoir-liste h3{font-size:22px;margin-top:4px}
+.savoir p a{display:inline-block;padding:10px 0;font-weight:700;text-decoration-color:var(--fond);text-decoration-thickness:3px;text-underline-offset:4px}
+.dessin figcaption{color:var(--gris)}
+.guides-liste h3{font-size:20px}
+.simple .guides-liste a{text-decoration:none}
+.corps ol{margin:0 0 16px;padding-left:24px}
+.fin{display:grid;gap:34px;padding:34px var(--marge) 40px}
+.questions{display:grid;gap:30px}
+.questions a{text-decoration:none}
+.questions h2{font-size:27px;margin-bottom:8px}
+.pub{align-self:start}
+.pub-mot{font-size:13px;color:var(--gris);margin-bottom:4px}
+.pub-texte b{font:800 22px/1.1 Bricolage,sans-serif;letter-spacing:-.02em}
+.pied{background:var(--eau);padding:22px 0 26px;border-top:9px solid;border-image:var(--flotteurs) 9}
+.pied-nom{padding:0 var(--marge)}
+.pied .logo{font-size:32px}
+.pied nav{gap:4px 22px;padding:10px var(--marge) 0;font-size:16px}
+.pied nav a{padding:9px 0}
+.tete{background:var(--eau);padding:22px var(--marge) 26px}
+.tete h1{font-size:39px;margin:8px 0 14px}
+.chapo{font-size:19px;line-height:1.5}
+.date{font-size:15px;margin-top:12px}
+.grande{border-top:9px solid;border-image:var(--flotteurs) 9}
+.grande img{width:100%;max-height:70vh;object-fit:cover;object-position:50% 25%}
+.grande figcaption{font-size:14px;line-height:1.4;color:var(--gris);padding:9px var(--marge) 0}
+.corps,.simple{padding:8px var(--marge) 34px}
+.corps h2,.simple h2{font-size:26px;margin:32px 0 10px}
+.corps p,.corps ul,.simple p,.simple ul{margin:0 0 16px}
+.corps ul,.simple ul{padding-left:20px}
+.corps li,.simple li{margin-bottom:9px}
+.corps li::marker{color:var(--rouge)}
+.corps p a,.sources a,.simple a{text-decoration-color:var(--fond);text-decoration-thickness:3px;text-underline-offset:4px}
+.corps .tableau{margin:24px 0}
+caption{font-weight:700;padding-bottom:8px}
+th{font-size:14px;color:var(--gris);font-weight:400;padding:6px 12px 6px 0;border-bottom:4px solid var(--fond)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid #bfdfe4;font-size:16px;line-height:1.35}
+.corps .pub{margin:30px 0}
+.corps .pub p{margin-bottom:4px}
+.sources{border-top:4px solid var(--fond);margin-top:36px;padding-top:14px;font-size:15px}
+.corps .sources h2{font-size:20px;margin:0 0 8px}
+.corps .sources li{margin-bottom:5px}
+.suite{background:#e4f7f9;padding:28px var(--marge) 36px}
+.suite>h2{font-size:26px}
+.suite a{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;margin-top:16px;text-decoration:none}
+.suite img{width:112px;height:84px;object-fit:cover}
+.suite h3{font-size:19px;line-height:1.15}
+.simple{max-width:720px;margin:auto;padding-top:26px}
+.simple h1{font-size:40px;margin-bottom:16px}
+@media (hover:hover){a:hover h1,a:hover h2,a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
+@media (min-width:900px){
+:root{--marge:max(28px,calc((100vw - 1180px)/2))}
+.haut{display:flex;align-items:end;justify-content:space-between;padding-top:24px;padding-bottom:18px}
+.logo{font-size:66px}
+.haut nav{margin:0;padding:0;gap:30px;overflow:visible}.haut nav a{font-size:17px}
+.bassin{display:grid;grid-template-columns:5fr 7fr;align-items:stretch}
+.annonce{padding:44px 40px 44px var(--marge);align-self:center}
+.annonce h1{font-size:60px}
+.lignes{display:grid;grid-template-rows:repeat(4,1fr);background:#74d8e4}
+.ligne{padding:16px var(--marge) 16px 32px;align-content:center;min-height:122px}
+.ligne:first-child{border-top-color:transparent;border-image:none}
+.ligne b{font-size:78px}
+.course{font-size:20px}
+.nageurs{grid-template-columns:1fr 1fr;gap:40px;padding-top:48px;padding-bottom:52px}
+.nageur h2{font-size:38px}
+.rdv{padding-top:46px;padding-bottom:50px}
+.rdv h2{font-size:54px;max-width:18em}
+.savoir{padding-top:50px;padding-bottom:42px}.savoir h2{font-size:48px}.savoir-liste{grid-template-columns:1fr 1fr;gap:0 48px}
+.fin{grid-template-columns:1fr 380px;gap:64px;padding-top:50px;padding-bottom:56px}
+.questions h2{font-size:34px}
+.tete{padding:46px max(28px,calc((100vw - 760px)/2)) 40px}
+.tete h1{font-size:58px}
+.grande figcaption{max-width:760px;margin:auto;padding-left:0;padding-right:0}
+.grande img{max-height:560px}
+.corps{max-width:760px;margin:auto;padding-left:0;padding-right:0}
+.suite-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+}
